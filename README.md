@@ -129,6 +129,7 @@ Read [docs/architecture.md](docs/architecture.md) for the full data flow.
 | [Architecture](docs/architecture.md) | Stack, data flow, key files, known limits. |
 | [Design system](docs/design-system.md) | Denominate tokens, fonts, layers and themes. |
 | [Mints](docs/mints.md) | What a mint is and Biggo's one-mint policy. |
+| [Mint landscape](docs/mint-landscape.md) | The largest and most-reviewed mints, with the caveats. |
 | [Security model](docs/security-model.md) | Mint custody, seed storage, passkeys, testnet. |
 | [UX baseline](docs/ux-baseline.md) | 15 wallets reviewed, patterns to borrow and avoid. |
 | [Price feed](docs/price-feed.md) | Where the fiat estimate comes from. |

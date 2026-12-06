@@ -59,6 +59,7 @@ never silently add an unknown mint.
 
 ## Related
 
+- [Mint landscape](mint-landscape.md) — the largest and most-reviewed mints.
 - [Architecture](architecture.md)
 - [Security model](security-model.md)
 - [UX baseline](ux-baseline.md)
