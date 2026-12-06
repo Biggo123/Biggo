@@ -67,7 +67,7 @@ export default function Claim({ token }: { token: string }) {
         </Button>
         <p className="fineprint muted">No app, no account. It's yours in one tap.</p>
       </Card>
-      {localError || error ? <p className="error center">{localError || error}</p> : null}
+      {error || localError ? <p className="error center">{error || localError}</p> : null}
     </div>
   );
 }
