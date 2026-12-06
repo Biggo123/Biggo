@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
+import { CocoCashuProvider } from '@cashu/coco-react';
 import { AppProvider, useApp } from './state';
 import { Spinner } from './components/ui';
+import { ThemeToggle } from './components/ThemeToggle';
+import { cocoConfig } from './lib/coco';
 import Welcome from './views/Welcome';
 import Home from './views/Home';
 import Send from './views/Send';
@@ -24,23 +27,36 @@ function useRoute(): string[] {
   return parts;
 }
 
+function Boot() {
+  return (
+    <div className="boot">
+      <Spinner />
+    </div>
+  );
+}
+
+function BootError({ error }: { error: Error }) {
+  return (
+    <div className="boot">
+      <div className="card">
+        <p className="error">Could not start the wallet.</p>
+        <p className="fineprint muted">{error.message}</p>
+      </div>
+    </div>
+  );
+}
+
 function Shell() {
-  const { status, session, error, clearError } = useApp();
+  const { status, started, error, clearError } = useApp();
   const route = useRoute();
 
-  if (status === 'loading') {
-    return (
-      <div className="boot">
-        <Spinner />
-      </div>
-    );
-  }
+  if (status === 'loading') return <Boot />;
 
   const name = route[0] ?? '';
   let content;
   if (name === 'claim') {
     content = <Claim token={route[1] ?? ''} />;
-  } else if (!session) {
+  } else if (!started) {
     content = <Welcome />;
   } else if (name === 'send') {
     content = <Send />;
@@ -50,13 +66,21 @@ function Shell() {
 
   return (
     <div className="app">
+      <div className="page-glow" aria-hidden="true" />
       <header className="topbar">
-        <a className="brand" href="#/">
-          <span className="logo">💸</span>
-          <span>Money</span>
-        </a>
+        <div className="topbar__inner">
+          <a className="brand" href="#/">
+            <span className="brand__mark">€</span>
+            <span className="brand__word">money</span>
+          </a>
+          <ThemeToggle />
+        </div>
       </header>
       <main className="content">{content}</main>
+      <footer className="footer">
+        <span className="fineprint">A link is the money.</span>
+        <span className="fineprint">Test network</span>
+      </footer>
       {error ? (
         <div className="toast" role="alert">
           <span>{error}</span>
@@ -71,8 +95,14 @@ function Shell() {
 
 export default function App() {
   return (
-    <AppProvider>
-      <Shell />
-    </AppProvider>
+    <CocoCashuProvider
+      config={cocoConfig}
+      fallback={<Boot />}
+      errorFallback={(error) => <BootError error={error} />}
+    >
+      <AppProvider>
+        <Shell />
+      </AppProvider>
+    </CocoCashuProvider>
   );
 }

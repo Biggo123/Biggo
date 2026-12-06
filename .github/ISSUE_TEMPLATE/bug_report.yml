@@ -1,0 +1,67 @@
+name: Bug report
+description: Something is broken, confusing, or behaves differently than expected.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not include seed phrases, tokens, private
+        keys or personal data. For security issues, use the private advisory flow
+        in SECURITY.md instead.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the problem.
+      placeholder: "I opened a claim link and…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps. Include the link state if relevant, but never a live token.
+      placeholder: |
+        1. Open http://localhost:5173
+        2. Get started
+        3. Add money
+        4. …
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and OS
+      placeholder: "Chrome 131 on Windows 11, or Safari 18 on macOS"
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console errors or screenshots
+      description: Paste errors or drag in a screenshot. Redact anything sensitive.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have not included a seed phrase, a live token or personal data.
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md).
+          required: true

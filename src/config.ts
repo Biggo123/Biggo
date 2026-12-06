@@ -20,3 +20,6 @@ export const FALLBACK_SATS_PER_UNIT = 1000;
 
 // How much test money "Add money" creates per tap.
 export const TEST_TOPUP_FIAT = 10;
+
+// IndexedDB database name for the Coco wallet.
+export const COCO_DB_NAME = 'step1-wallet';

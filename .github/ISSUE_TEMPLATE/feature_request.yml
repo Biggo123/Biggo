@@ -1,0 +1,60 @@
+name: Feature request
+description: Suggest a user-facing improvement or a new capability.
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start from the user, not the protocol. The best requests describe a person
+        who is stuck and the smallest change that helps them.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the user and the moment they get stuck.
+      placeholder: "A friend opens a claim link and does not know whether the money is real."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you change?
+      description: Keep it as small as possible. Screens, copy or flow.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Claim flow
+        - Send flow
+        - Home / balance
+        - Onboarding / passkeys
+        - Design system
+        - Price / fiat display
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Project fit
+      options:
+        - label: The main flow stays jargon-free (no mint/proof/invoice/Lightning/sats).
+          required: true
+        - label: This does not require real money or a production mint.
+          required: true

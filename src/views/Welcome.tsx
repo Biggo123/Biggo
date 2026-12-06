@@ -7,7 +7,8 @@ export default function Welcome() {
   return (
     <div className="stack">
       <Card className="center hero">
-        <div className="gift">🎁</div>
+        <div className="mark">€</div>
+        <p className="eyebrow">Send money like a message</p>
         <h1>Money between friends.</h1>
         <p className="muted">
           Send a link. They tap it. That's it — no app, no account, no fuss.
@@ -16,7 +17,9 @@ export default function Welcome() {
           Get started
         </Button>
       </Card>
-      <p className="fineprint muted center">This is test money. Not real.</p>
+      <p className="fineprint muted center">
+        <span className="badge">Test money</span> Not real.
+      </p>
     </div>
   );
 }

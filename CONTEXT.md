@@ -36,6 +36,56 @@ The lines that define the product:
 - **Claim-first**: the money arrives before any account exists.
 - The pilot is for friends and family who own **zero bitcoin**.
 
+## Dependency policy
+
+- **Design system:** Denominate only — tokens, typography, CSS language, themes.
+- **Wallet, protocol, mint, merchant:** the Cashu ecosystem
+  (`github.com/cashubtc` and its SDKs). Coco for wallet operations and storage,
+  cashu-ts beneath it, reference wallets for UX patterns, cdk/nutshell for a
+  mint, Numo/BTCNutServer for merchant acceptance.
+- **Do not import Denominate code, its worker, data, or architecture.** The
+  design system is a reference, not a platform.
+- **Gaps Cashu does not cover** — fiat price display, fiat on/off-ramp, hosting,
+  passkey login — stay thin, app-local adapters with an obvious seam. They do
+  not justify borrowing another project's infrastructure.
+
+## Design system (mirrored from Denominate)
+
+The wallet uses the same design system as Denominate
+(`C:\Users\Victor\Documents\Standardprojekt`), not a separate visual language.
+This is a **design-only** dependency.
+
+- **Source of truth:** Denominate `styles/00-tokens.css` and `styles/README.md`.
+- **Tokens:** warm paper, ink, Bitcoin-orange accent, hairline borders, soft
+  shadows, radii, motion. Semantic tokens only (`--color-*`, `--font-*`, etc.);
+  never hard-code a palette value.
+- **Type:** Geist (UI), Geist Mono (numbers and micro-labels), Source Serif 4
+  (editorial titles). Fonts are copied into `public/fonts/`.
+- **Layers:** tokens → reset → base → layout → components → utilities.
+- **Themes:** light (default), dark, dim, via `data-theme`; the header toggle
+  cycles and persists the choice.
+- **Rules:** numbers are mono and tabular; editorial titles are serif; UI is
+  sans; one primary action per screen.
+- **Wallet additions:** a danger token for errors and a `--wallet-width` of
+  560px. Everything else comes from Denominate.
+
+## UX baseline
+
+`docs/ux-baseline.md` is the benchmark: 15 wallets across Cashu, mainstream
+payments, and Bitcoin/Lightning. The short version:
+
+- One home, one balance, two actions (Send / Claim or Receive).
+- Amount first, fiat-first, big numeric input.
+- Recipient by contact, QR, or paste; review before confirm; receipt after.
+- Unified activity with pending/complete/failed states.
+- Progressive onboarding, claim-first, passkey later.
+- One honest trust line; no promos, feeds, or feature sprawl on home.
+- Three to five destinations; no multi-mint/Nostr/advanced conditions in v1.
+
+Deliberately rejected: combined Pay/Request toggles, ambiguous Send/Receive
+icons, protocol jargon, hidden fees, seed phrase as the first task, gamified
+money.
+
 ## Principles for this build
 
 1. **A link is the money.** If it can't be sent in a chat, it isn't done.
@@ -70,14 +120,26 @@ Implications to design around:
 - **Never hold real value behind a seed in `localStorage`.** Platform keystore
   or an encrypted store, with the passkey as the unlock.
 
+## Price feed
+
+No Cashu SDK provides fiat prices. We follow the de facto Cashu-wallet pattern:
+**Coinbase exchange-rates** primary, **Mempool.space** fallback, cached with an
+`asOf` timestamp, then the configured fallback. See `docs/price-feed.md`.
+
+This is display-only. A real fiat on-ramp must supply the settlement quote; the
+display feed is an estimate, not a tradable rate.
+
 ## Current build (Milestone 1)
 
 - Standalone Vite + React + TypeScript app.
-- Cashu test mint (`testnut.cashu.space`), fake sats, no cash-out yet.
+- **Wallet engine: Coco v2** (`@cashu/coco-core` + `@cashu/coco-react` +
+  `@cashu/coco-indexeddb`) on a Cashu test mint. Durable send/receive/mint
+  operations and IndexedDB persistence.
 - **Claim-first device account**: claiming creates a local key and stores the
   money; no sign-up.
 - **Send** creates a bearer link; the recipient can claim with no account.
 - Fiat display via a live BTC price with a fallback rate.
+- **Denominate design system** with light/dark/dim themes.
 
 ## Open questions
 

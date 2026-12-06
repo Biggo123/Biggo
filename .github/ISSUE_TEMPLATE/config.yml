@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/Biggo123/step1/security/advisories/new
+    about: Please report vulnerabilities privately. Do not open a public issue.
+  - name: Cashu protocol questions
+    url: https://docs.cashu.space/
+    about: For protocol questions, the Cashu docs are the source of truth.

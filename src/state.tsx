@@ -3,27 +3,34 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useRef,
   useState,
   type ReactNode,
 } from 'react';
-import type { Proof } from '@cashu/cashu-ts';
-import * as wallet from './lib/wallet';
-import { getSatsPerUnit } from './lib/price';
-import { CURRENCY, FALLBACK_SATS_PER_UNIT, TEST_TOPUP_FIAT } from './config';
+import { getEncodedToken } from '@cashu/coco-core';
+import { useBalances, useManager, useMints } from '@cashu/coco-react';
+import { getPrice, type PriceQuote } from './lib/price';
+import {
+  CURRENCY,
+  DEFAULT_MINT,
+  FALLBACK_SATS_PER_UNIT,
+  TEST_TOPUP_FIAT,
+} from './config';
+
+const STARTED_KEY = 'step1.started';
 
 type Status = 'loading' | 'ready';
 
 interface AppContextValue {
-  session: wallet.Session | null;
+  started: boolean;
   status: Status;
   balance: number;
   rate: number;
+  price: PriceQuote;
   busy: boolean;
   error: string | null;
   clearError: () => void;
   start: () => Promise<void>;
-  /** Create a device account on demand, then claim. Returns sats received. */
+  /** Claim a token. Returns the net sats received (0 on failure). */
   claim: (token: string) => Promise<number>;
   send: (sats: number, memo?: string) => Promise<string | null>;
   addTestMoney: () => Promise<void>;
@@ -32,42 +39,67 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<wallet.Session | null>(null);
+  const manager = useManager();
+  const { balances, refresh: refreshBalances } = useBalances();
+  const { addNewMint, trustMint, isTrustedMint } = useMints();
+
+  const [started, setStarted] = useState(
+    () => localStorage.getItem(STARTED_KEY) === '1',
+  );
   const [status, setStatus] = useState<Status>('loading');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [rate, setRate] = useState(FALLBACK_SATS_PER_UNIT);
-  const sessionRef = useRef<wallet.Session | null>(null);
-  sessionRef.current = session;
+  const [price, setPrice] = useState<PriceQuote>({
+    satsPerUnit: FALLBACK_SATS_PER_UNIT,
+    asOf: 0,
+    source: 'fallback',
+    cached: false,
+  });
+  const rate = price.satsPerUnit;
 
   const fail = useCallback((err: unknown) => {
     setError(err instanceof Error ? err.message : 'Something went wrong.');
   }, []);
 
+  const ensureMint = useCallback(async () => {
+    if (await isTrustedMint(DEFAULT_MINT)) return;
+    try {
+      await addNewMint(DEFAULT_MINT, { trusted: true });
+    } catch {
+      // Already known but untrusted (or added by another path).
+      await trustMint(DEFAULT_MINT);
+    }
+  }, [addNewMint, isTrustedMint, trustMint]);
+
   useEffect(() => {
     let alive = true;
     (async () => {
       try {
-        const existing = await wallet.resumeSession();
-        if (!alive) return;
-        sessionRef.current = existing;
-        setSession(existing);
+        await ensureMint();
       } catch (err) {
         if (alive) fail(err);
       } finally {
         if (alive) setStatus('ready');
       }
-      try {
-        const live = await getSatsPerUnit(CURRENCY);
-        if (alive && live) setRate(live);
-      } catch {
-        /* the fallback rate is fine */
-      }
     })();
     return () => {
       alive = false;
     };
-  }, [fail]);
+  }, [ensureMint, fail]);
+
+  useEffect(() => {
+    let alive = true;
+    getPrice(CURRENCY)
+      .then((quote) => {
+        if (alive) setPrice(quote);
+      })
+      .catch(() => {
+        /* the fallback rate is fine */
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const guard = useCallback(
     async <T,>(fn: () => Promise<T>): Promise<T | undefined> => {
@@ -85,78 +117,98 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [fail],
   );
 
+  const markStarted = useCallback(() => {
+    localStorage.setItem(STARTED_KEY, '1');
+    setStarted(true);
+  }, []);
+
   const start = useCallback(async () => {
     await guard(async () => {
-      const created = await wallet.createSession();
-      sessionRef.current = created;
-      setSession(created);
+      await ensureMint();
+      markStarted();
     });
-  }, [guard]);
+  }, [guard, ensureMint, markStarted]);
 
   const claim = useCallback(
     async (token: string) => {
-      let amount = 0;
+      let received = 0;
       await guard(async () => {
-        let current = sessionRef.current;
-        if (!current) {
-          current = await wallet.createSession();
-          sessionRef.current = current;
-          setSession(current);
-        }
-        const received: Proof[] = await wallet.claimToken(current, token);
-        amount = wallet.balanceOf(received);
-        const next = [...current.proofs, ...received];
-        const updated = { ...current, proofs: next };
-        sessionRef.current = updated;
-        setSession(updated);
-        await wallet.persist(current, next);
+        await ensureMint();
+        const prepared = await manager.ops.receive.prepare({ token });
+        const finalized = await manager.ops.receive.execute(prepared.id);
+        received = Math.max(
+          0,
+          finalized.amount.toNumber() - finalized.fee.toNumber(),
+        );
+        markStarted();
+        await refreshBalances();
       });
-      return amount;
+      return received;
     },
-    [guard],
+    [guard, ensureMint, manager, markStarted, refreshBalances],
   );
 
   const send = useCallback(
     async (sats: number, memo?: string) => {
-      let token: string | null = null;
+      let encoded: string | null = null;
       await guard(async () => {
-        const current = sessionRef.current;
-        if (!current) throw new Error('Start first.');
-        const result = await wallet.buildSend(current, sats, memo);
-        token = result.token;
-        const updated = { ...current, proofs: result.keep };
-        sessionRef.current = updated;
-        setSession(updated);
-        await wallet.persist(current, result.keep);
+        await ensureMint();
+        const prepared = await manager.ops.send.prepare({
+          mintUrl: DEFAULT_MINT,
+          amount: sats,
+        });
+        const { token } = await manager.ops.send.execute(prepared.id, { memo });
+        encoded = getEncodedToken(token);
+        await refreshBalances();
       });
-      return token;
+      return encoded;
     },
-    [guard],
+    [guard, ensureMint, manager, refreshBalances],
   );
 
   const addTestMoney = useCallback(async () => {
     await guard(async () => {
-      let current = sessionRef.current;
-      if (!current) {
-        current = await wallet.createSession();
-        sessionRef.current = current;
-        setSession(current);
-      }
+      await ensureMint();
       const sats = Math.max(1, Math.round(rate * TEST_TOPUP_FIAT));
-      const minted = await wallet.mintTest(current, sats);
-      const next = [...current.proofs, ...minted];
-      const updated = { ...current, proofs: next };
-      sessionRef.current = updated;
-      setSession(updated);
-      await wallet.persist(current, next);
+      const quote = await manager.quotes.mint.create({
+        mintUrl: DEFAULT_MINT,
+        method: 'bolt11',
+        amount: sats,
+      });
+      const operation = await manager.ops.mint.prepare({ quote, amount: sats });
+
+      let done = false;
+      for (let i = 0; i < 40; i++) {
+        try {
+          await manager.ops.mint.checkPayment(operation.id);
+        } catch {
+          /* the quote may not be paid yet */
+        }
+        try {
+          const current = await manager.ops.mint.finalize(operation.id);
+          if (current.state === 'finalized') {
+            done = true;
+            break;
+          }
+        } catch {
+          /* keep waiting */
+        }
+        await new Promise((resolve) => setTimeout(resolve, 500));
+      }
+
+      if (!done) throw new Error('The test payment did not arrive.');
+      await refreshBalances();
     });
-  }, [guard, rate]);
+  }, [guard, ensureMint, manager, rate, refreshBalances]);
+
+  const balance = balances.total.total.toNumber();
 
   const value: AppContextValue = {
-    session,
+    started,
     status,
-    balance: session ? wallet.balanceOf(session.proofs) : 0,
+    balance,
     rate,
+    price,
     busy,
     error,
     clearError: () => setError(null),

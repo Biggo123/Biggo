@@ -4,7 +4,7 @@ import { fmtFiat, fmtSats, satsToFiat } from '../format';
 import { Card } from '../components/ui';
 
 export default function Home() {
-  const { balance, rate, addTestMoney, busy } = useApp();
+  const { balance, rate, price, addTestMoney, busy } = useApp();
   const [adding, setAdding] = useState(false);
 
   async function add() {
@@ -18,7 +18,18 @@ export default function Home() {
       <Card className="balance">
         <p className="balance__label">Your money</p>
         <p className="balance__amount">{fmtFiat(satsToFiat(balance, rate))}</p>
-        <p className="balance__sats">{fmtSats(balance)}</p>
+        <p
+          className="balance__sats"
+          title={
+            price.asOf
+              ? `Rate from ${price.source}${price.cached ? ' (cached)' : ''}, ${new Date(
+                  price.asOf,
+                ).toLocaleTimeString()}`
+              : 'Using the fallback rate'
+          }
+        >
+          {fmtSats(balance)}
+        </p>
       </Card>
 
       <div className="actions">
@@ -35,7 +46,7 @@ export default function Home() {
       </div>
 
       <p className="muted fineprint center">
-        This is test money. It has no value and cannot be cashed out yet.
+        <span className="badge">Test money</span> It has no value and cannot be cashed out yet.
       </p>
     </div>
   );

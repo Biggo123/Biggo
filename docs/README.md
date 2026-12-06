@@ -1,0 +1,16 @@
+# Documentation
+
+The repository follows the same broad shape as the Cashu wallets: a short root
+README, a `docs/` folder for the thinking, and `.github/` for CI and templates.
+
+| Document | What it covers |
+| --- | --- |
+| [Architecture](architecture.md) | Stack, data flow, key files, known limits. |
+| [Design system](design-system.md) | Denominate tokens, fonts, layers and themes. |
+| [Security model](security-model.md) | Mint custody, seed storage, passkeys, testnet. |
+| [UX baseline](ux-baseline.md) | 15 wallets reviewed, patterns to borrow and avoid. |
+| [Price feed](price-feed.md) | Where the fiat estimate comes from. |
+| [Roadmap](roadmap.md) | What is next, and what is deliberately out of scope. |
+
+The product context lives in [../CONTEXT.md](../CONTEXT.md) and the working rules
+for agents in [../AGENTS.md](../AGENTS.md).

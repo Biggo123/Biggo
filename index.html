@@ -3,8 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#f7f4ef" />
+    <meta name="theme-color" content="#faf9f7" />
     <title>Money</title>
+    <script>
+      try {
+        var theme = localStorage.getItem('step1.theme');
+        if (theme === 'dark' || theme === 'dim') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch (error) {
+        /* first paint without a saved theme is fine */
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

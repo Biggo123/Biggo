@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
+import { getTokenMetadata } from '@cashu/coco-core';
 import { useApp } from '../state';
-import { tokenAmount } from '../lib/wallet';
 import { fmtFiat, fmtSats, satsToFiat } from '../format';
 import { Button, Card } from '../components/ui';
 
@@ -11,7 +11,7 @@ export default function Claim({ token }: { token: string }) {
 
   const preview = useMemo(() => {
     try {
-      return tokenAmount(token);
+      return getTokenMetadata(token).amount.toNumber();
     } catch {
       return null;
     }
@@ -40,8 +40,8 @@ export default function Claim({ token }: { token: string }) {
       <div className="stack">
         <Card className="center success">
           <div className="check">✓</div>
-          <p className="muted">You got</p>
-          <h1>{fmtFiat(satsToFiat(done, rate))}</h1>
+          <p className="eyebrow">Received</p>
+          <h1 className="amount">{fmtFiat(satsToFiat(done, rate))}</h1>
           <p className="muted">It's yours. No account needed.</p>
           <Button block onClick={() => (window.location.hash = '#/send')}>
             Send some on
@@ -58,9 +58,9 @@ export default function Claim({ token }: { token: string }) {
   return (
     <div className="stack">
       <Card className="center">
-        <div className="gift">🎁</div>
-        <p className="muted">You've got</p>
-        <h1>{fmtFiat(satsToFiat(preview, rate))}</h1>
+        <div className="mark">€</div>
+        <p className="eyebrow">You've got</p>
+        <h1 className="amount">{fmtFiat(satsToFiat(preview, rate))}</h1>
         <p className="muted">from a friend.</p>
         <Button block busy={busy} onClick={doClaim}>
           Claim it

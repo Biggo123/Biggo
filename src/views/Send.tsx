@@ -66,7 +66,9 @@ export default function Send() {
       <div className="stack">
         <Card className="center success">
           <div className="check">✓</div>
-          <h2>{fmtFiat(satsToFiat(sent, rate))} is ready</h2>
+          <h2>
+            <span className="amount">{fmtFiat(satsToFiat(sent, rate))}</span> is ready
+          </h2>
           <p className="muted">Send this link to one person. They claim it in a tap.</p>
           <Button block onClick={copy}>
             {copied ? 'Copied' : 'Copy link'}
@@ -88,11 +90,12 @@ export default function Send() {
 
   return (
     <div className="stack">
+      <p className="eyebrow">Send</p>
       <h1>Send money</h1>
       <Card>
         <form className="stack" onSubmit={submit}>
           <Field
-            label={`Amount — ${fmtFiat(satsToFiat(balance, rate))} available`}
+            label={`Amount · ${fmtFiat(satsToFiat(balance, rate))} available`}
             type="number"
             min="0.5"
             step="0.5"

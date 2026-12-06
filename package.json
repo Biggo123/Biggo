@@ -3,14 +3,39 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "description": "A claim-first Cashu wallet for people who don't own bitcoin.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Biggo123/step1.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Biggo123/step1/issues"
+  },
+  "homepage": "https://github.com/Biggo123/step1#readme",
+  "engines": {
+    "node": ">=22.4.0"
+  },
+  "keywords": [
+    "cashu",
+    "ecash",
+    "bitcoin",
+    "wallet",
+    "react",
+    "vite",
+    "pwa"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run build"
   },
   "dependencies": {
-    "@cashu/cashu-ts": "^4.13.0",
+    "@cashu/coco-core": "^2.0.0",
+    "@cashu/coco-indexeddb": "^2.0.0",
+    "@cashu/coco-react": "^2.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
