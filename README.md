@@ -40,6 +40,7 @@ What works today:
 - Claim a link with no sign-up.
 - Send money as a bearer link.
 - Add test money from a Cashu test mint.
+- One trusted mint, no picker.
 - Fiat-first display with a live estimate.
 - Light, dark and dim themes.
 
@@ -90,8 +91,9 @@ React views
 - **cashu-ts** sits underneath Coco and implements the Cashu protocol.
 - **No backend** — it is a static PWA. The only network calls are to the mint
   and the price providers.
-- **Test mint** — `testnut.cashu.space` issues fake sats so the demo works
-  without a Lightning node.
+- **One mint** — `testnut.cashu.space` issues fake sats so the demo works
+  without a Lightning node. The mint is infrastructure; there is no picker. See
+  [docs/mints.md](docs/mints.md).
 
 Read [docs/architecture.md](docs/architecture.md) for the full data flow.
 
@@ -126,6 +128,7 @@ Read [docs/architecture.md](docs/architecture.md) for the full data flow.
 | --- | --- |
 | [Architecture](docs/architecture.md) | Stack, data flow, key files, known limits. |
 | [Design system](docs/design-system.md) | Denominate tokens, fonts, layers and themes. |
+| [Mints](docs/mints.md) | What a mint is and Biggo's one-mint policy. |
 | [Security model](docs/security-model.md) | Mint custody, seed storage, passkeys, testnet. |
 | [UX baseline](docs/ux-baseline.md) | 15 wallets reviewed, patterns to borrow and avoid. |
 | [Price feed](docs/price-feed.md) | Where the fiat estimate comes from. |

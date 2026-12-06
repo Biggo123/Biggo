@@ -95,6 +95,14 @@ money.
 5. **One honest sentence** about who holds the money and what happens if they fail.
 6. **Small amounts, hard caps, no savings.**
 7. **Ship the receive → pass-on loop** before anything else.
+8. **One mint, no picker.** The mint is infrastructure, not a user choice.
+
+## Mints (decided)
+
+A mint is the issuer and custodian of ecash. Biggo uses **one trusted mint** and
+never shows a mint picker in the main flow. Links are Biggo-mint only; a link
+from another mint gets a plain rejection for now. The mint is named only in
+"Where's my money?" and advanced settings. See `docs/mints.md`.
 
 ## Identity and login (decided, not built yet)
 

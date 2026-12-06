@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { getEncodedToken } from '@cashu/coco-core';
+import { getEncodedToken, getTokenMetadata } from '@cashu/coco-core';
 import { useBalances, useManager, useMints } from '@cashu/coco-react';
 import { getPrice, type PriceQuote } from './lib/price';
 import {
@@ -17,6 +17,9 @@ import {
 } from './config';
 
 const STARTED_KEY = 'biggo.started';
+
+const sameMint = (a: string, b: string) =>
+  a.replace(/\/+$/, '') === b.replace(/\/+$/, '');
 
 type Status = 'loading' | 'ready';
 
@@ -133,6 +136,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     async (token: string) => {
       let received = 0;
       await guard(async () => {
+        const meta = getTokenMetadata(token);
+        if (!sameMint(meta.mint, DEFAULT_MINT)) {
+          throw new Error(
+            'This link is from a different service. Biggo can only claim links made with Biggo right now.',
+          );
+        }
         await ensureMint();
         const prepared = await manager.ops.receive.prepare({ token });
         const finalized = await manager.ops.receive.execute(prepared.id);

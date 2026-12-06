@@ -38,7 +38,8 @@ link token
 ```
 
 The recipient does not sign up. Coco creates the device wallet from the seed
-getter on first use.
+getter on first use. A token from another mint is rejected with a plain message
+before Coco touches it; the user is never asked to pick a mint.
 
 ### Send a link
 
@@ -77,6 +78,8 @@ Lightning node.
 
 ## Boundaries
 
+- **One mint, no picker.** Coco is configured with a single trusted mint; there
+  is no mint selector. See [mints.md](mints.md).
 - **Coco owns wallet state.** We do not hand-roll proof storage, counters or
   operation recovery.
 - **cashu-ts owns the protocol.** We do not reimplement the crypto.

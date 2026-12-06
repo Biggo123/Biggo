@@ -19,6 +19,9 @@ sentence, without the protocol vocabulary.
   "Lightning", "sats", "wallet", "invoice". Fiat only.
 - **Claim first, account later.** The recipient gets the money before any
   sign-up.
+- **One mint, no picker.** The mint is infrastructure. Keep `DEFAULT_MINT` as
+  the only trusted mint; never add a mint selector to onboarding, home, send or
+  claim. Cross-mint links get a plain rejection for now. See `docs/mints.md`.
 - **State the trust plainly.** A balance is a claim on a mint, not a deposit.
   Say it in one sentence at the right moment.
 - **Small amounts, hard caps.** This is a pilot for friends and family, not a

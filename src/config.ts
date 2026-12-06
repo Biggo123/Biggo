@@ -9,8 +9,9 @@ export const APP_NAME = 'Biggo';
 export const CURRENCY = 'EUR';
 export const LOCALE = 'en-IE';
 
-// Free test mint: invoices are auto-paid, so "add money" works instantly with
-// fake sats. Swap for a real mint when there is a real on-ramp.
+// Biggo uses one mint. It is infrastructure, not a user choice: no picker in
+// the main flow. The free test mint auto-pays invoices, so "add money" works
+// instantly with fake sats. Swap for a real mint when there is a real on-ramp.
 export const MINTS = ['https://testnut.cashu.space'];
 export const DEFAULT_MINT = MINTS[0]!;
 export const UNIT = 'sat' as const;
