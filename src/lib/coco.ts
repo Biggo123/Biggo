@@ -10,7 +10,7 @@ const repo = new IndexedDbRepositories({ name: COCO_DB_NAME });
 // Demo-grade seed storage. The passkey work will replace this with a
 // PRF-derived seed (or a passkey-gated encrypted seed), wired through this
 // same `seedGetter`.
-const seedGetter = localStorageSeedGetter({ storageKey: 'step1.seed' });
+const seedGetter = localStorageSeedGetter({ storageKey: 'biggo.seed' });
 
 export const cocoConfig: CocoConfig = {
   repo,

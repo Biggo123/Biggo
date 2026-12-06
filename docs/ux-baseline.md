@@ -1,7 +1,7 @@
 # Wallet UX/UI baseline
 
-Research for the Step 1 wallet. The goal is not to copy a wallet, but to know
-what "good" looks like before we design our own.
+Research for Biggo. The goal is not to copy a wallet, but to know what "good"
+looks like before we design our own.
 
 **Method:** reviewed 15 wallets from official sites, app stores, product docs,
 and published UX critiques. Not every screen was inspected pixel by pixel; where

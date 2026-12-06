@@ -58,7 +58,7 @@ export default function Claim({ token }: { token: string }) {
   return (
     <div className="stack">
       <Card className="center">
-        <div className="mark">€</div>
+        <div className="mark">B</div>
         <p className="eyebrow">You've got</p>
         <h1 className="amount">{fmtFiat(satsToFiat(preview, rate))}</h1>
         <p className="muted">from a friend.</p>

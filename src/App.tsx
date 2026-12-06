@@ -70,8 +70,8 @@ function Shell() {
       <header className="topbar">
         <div className="topbar__inner">
           <a className="brand" href="#/">
-            <span className="brand__mark">€</span>
-            <span className="brand__word">money</span>
+            <span className="brand__mark">B</span>
+            <span className="brand__word">biggo</span>
           </a>
           <ThemeToggle />
         </div>

@@ -7,7 +7,7 @@ export default function Welcome() {
   return (
     <div className="stack">
       <Card className="center hero">
-        <div className="mark">€</div>
+        <div className="mark">B</div>
         <p className="eyebrow">Send money like a message</p>
         <h1>Money between friends.</h1>
         <p className="muted">

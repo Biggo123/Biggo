@@ -1,10 +1,10 @@
 <div align="center">
 
-# Money
+# Biggo
 
 **A claim-first Cashu wallet for people who don't own bitcoin.**
 
-[![CI](https://github.com/Biggo123/step1/actions/workflows/ci.yml/badge.svg)](https://github.com/Biggo123/step1/actions/workflows/ci.yml)
+[![CI](https://github.com/Biggo123/Biggo/actions/workflows/ci.yml/badge.svg)](https://github.com/Biggo123/Biggo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 [![Cashu](https://img.shields.io/badge/protocol-Cashu-f7931a)](https://cashu.space)
 [![React](https://img.shields.io/badge/React-19-61dafb)](https://react.dev)
@@ -12,8 +12,8 @@
 
 </div>
 
-> Working title. The product is a link that is the money: open it, claim it,
-> pass it on. No app store, no account, no bitcoin vocabulary.
+> Biggo is a link that is the money: open it, claim it, pass it on. No app
+> store, no account, no bitcoin vocabulary.
 
 ## Why
 
@@ -49,8 +49,8 @@ links, activity history, passkeys, multi-mint.
 ## Quick start
 
 ```bash
-git clone https://github.com/Biggo123/step1.git
-cd step1
+git clone https://github.com/Biggo123/Biggo.git
+cd Biggo
 npm install
 npm run dev
 ```

@@ -74,7 +74,7 @@ Light is the default. `data-theme="dark"` and `data-theme="dim"` re-point the
 semantic tokens; components never change.
 
 - `ThemeToggle` cycles light → dark → dim.
-- The choice is stored in `localStorage` under `step1.theme`.
+- The choice is stored in `localStorage` under `biggo.theme`.
 - `index.html` applies the saved theme before first paint.
 
 ## Do / don't

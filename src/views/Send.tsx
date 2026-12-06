@@ -49,7 +49,7 @@ export default function Send() {
     try {
       if (navigator.share) {
         await navigator.share({
-          title: 'Money',
+          title: 'Biggo',
           text: `Here's ${fmtFiat(satsToFiat(sent, rate))}.`,
           url: link,
         });

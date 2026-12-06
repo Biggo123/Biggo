@@ -1,9 +1,9 @@
 // Everything network/currency-specific lives here.
 //
-// The working title is deliberately a placeholder. The point of this build is
-// the flow, not the brand.
+// Biggo is the product name. The point of this build is the flow, not the
+// brand.
 
-export const APP_NAME = 'Money';
+export const APP_NAME = 'Biggo';
 
 // Fiat is the only unit the user should ever see in the main flow.
 export const CURRENCY = 'EUR';
@@ -22,4 +22,4 @@ export const FALLBACK_SATS_PER_UNIT = 1000;
 export const TEST_TOPUP_FIAT = 10;
 
 // IndexedDB database name for the Coco wallet.
-export const COCO_DB_NAME = 'step1-wallet';
+export const COCO_DB_NAME = 'biggo-wallet';

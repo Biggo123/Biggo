@@ -9,7 +9,7 @@ maintained release branches yet.
 
 Please use GitHub's private security advisory flow:
 
-<https://github.com/Biggo123/step1/security/advisories/new>
+<https://github.com/Biggo123/Biggo/security/advisories/new>
 
 Do not open a public issue, and do not include seed phrases, tokens, private
 keys or personal data in a report. If the advisory flow is unavailable, contact

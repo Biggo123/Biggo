@@ -16,7 +16,7 @@ import {
   TEST_TOPUP_FIAT,
 } from './config';
 
-const STARTED_KEY = 'step1.started';
+const STARTED_KEY = 'biggo.started';
 
 type Status = 'loading' | 'ready';
 

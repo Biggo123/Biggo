@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 type Theme = 'light' | 'dark' | 'dim';
 
-const STORAGE_KEY = 'step1.theme';
+const STORAGE_KEY = 'biggo.theme';
 
 function readTheme(): Theme {
   try {

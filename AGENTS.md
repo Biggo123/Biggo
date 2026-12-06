@@ -1,8 +1,7 @@
-# AGENTS.md — step1
+# AGENTS.md — Biggo
 
-The working title is a placeholder. The project is a **money app for people who
-own zero bitcoin**: a link *is* the money, claiming needs no account, and the
-screen shows fiat.
+Biggo is a **money app for people who own zero bitcoin**: a link *is* the
+money, claiming needs no account, and the screen shows fiat.
 
 **Read [CONTEXT.md](CONTEXT.md) first.** It records the source of inspiration
 (https://cashu.space/) and the design principles.

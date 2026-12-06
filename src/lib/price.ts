@@ -21,7 +21,7 @@ export interface PriceQuote {
   cached: boolean;
 }
 
-const CACHE_PREFIX = 'step1.price';
+const CACHE_PREFIX = 'biggo.price';
 const CACHE_MS = 5 * 60_000;
 const FETCH_TIMEOUT_MS = 4_000;
 

@@ -1,18 +1,18 @@
 {
-  "name": "step1",
+  "name": "biggo",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "A claim-first Cashu wallet for people who don't own bitcoin.",
+  "description": "Biggo is a claim-first Cashu wallet for people who don't own bitcoin.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Biggo123/step1.git"
+    "url": "https://github.com/Biggo123/Biggo.git"
   },
   "bugs": {
-    "url": "https://github.com/Biggo123/step1/issues"
+    "url": "https://github.com/Biggo123/Biggo/issues"
   },
-  "homepage": "https://github.com/Biggo123/step1#readme",
+  "homepage": "https://github.com/Biggo123/Biggo#readme",
   "engines": {
     "node": ">=22.4.0"
   },
