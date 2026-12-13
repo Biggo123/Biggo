@@ -33,9 +33,9 @@
     "check": "npm run typecheck && npm run build"
   },
   "dependencies": {
-    "@cashu/coco-core": "^2.0.0",
-    "@cashu/coco-indexeddb": "^2.0.0",
-    "@cashu/coco-react": "^2.0.0",
+    "@cashu/coco-core": "^2.0.1",
+    "@cashu/coco-indexeddb": "^2.0.1",
+    "@cashu/coco-react": "^2.0.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
